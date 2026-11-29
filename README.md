@@ -2,22 +2,16 @@
 
 ### Prerequisites
 
-- [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- [Node.js](https://nodejs.org/) (LTS) and [pnpm](https://pnpm.io/installation)
+- [mise](https://mise.jdx.dev/installing-mise.html)
 
 ### Setup
 
-Install Python dependencies:
+Install the development tools and project dependencies with mise:
 
 ```bash
-uv sync
-```
-
-Install web UI dependencies and Playwright Chromium:
-
-```bash
-pnpm --dir web install
-pnpm --dir web exec playwright install chromium
+mise trust
+mise install
+mise run setup
 ```
 
 ### Development
@@ -32,6 +26,14 @@ Run the web UI dev server:
 
 ```bash
 pnpm --dir web run dev
+```
+
+### Checks
+
+Run all CI checks (API, web UI, and docs):
+
+```bash
+mise run ci
 ```
 
 ### Run the docs
