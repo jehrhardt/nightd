@@ -14,12 +14,12 @@ ALWAYS use browser tests for testing. Do not create unit tests, create integrati
 
 ### Visual Verification
 
-Verify the result visually with screenshots of the built app via the Playwright CLI:
+Verify the result visually with screenshots of the running app via the Playwright CLI:
 
 ```bash
-pnpm --dir web run build
 uv run nightd serve &
-pnpm --dir web exec playwright screenshot --full-page --viewport-size "1280,900" http://127.0.0.1:8000/ /tmp/shot.png
+pnpm --dir web run dev &
+pnpm --dir web exec playwright screenshot --full-page --viewport-size "1280,900" http://localhost:5173/ /tmp/shot.png
 ```
 
-Inspect the screenshots and only commit once the rendered page matches the intent. Clean up afterwards (stop the server, remove temporary files).
+Inspect the screenshots and only commit once the rendered page matches the intent. Clean up afterwards (stop the servers, remove temporary files).
