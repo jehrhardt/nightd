@@ -3,7 +3,7 @@ name = "nightd"
 version = "0.1.0"
 description = "Add your description here"
 authors = [
-    { name = "Cozy Bytes GmbH" }
+    { name = "Cozy Bytes GmbH", email = "jan.ehrhardt@cozybytes.tech" }
 ]
 license = "FSL-1.1-ALv2"
 license-files = ["LICENSE.md"]
