@@ -1,8 +1,5 @@
 import { Show, createEffect, createSignal } from "solid-js";
-
-interface HealthResponse {
-  status: string;
-}
+import { getHealth } from "./api.ts";
 
 function App() {
   const [status, setStatus] = createSignal<string | null>(null);
@@ -16,11 +13,7 @@ function App() {
 
       async function loadHealth() {
         try {
-          const response = await fetch("/api/health", { signal: controller.signal });
-          if (!response.ok) {
-            throw new Error(`Request failed (${response.status})`);
-          }
-          const data = (await response.json()) as HealthResponse;
+          const data = await getHealth(controller.signal);
           setStatus(data.status);
           setError(null);
         } catch (err: unknown) {
