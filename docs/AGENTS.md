@@ -2,15 +2,17 @@
 
 ## Pre-Commit Checklist
 
-Before committing changes on the documentation or page overrides, run all checks and fix all errors and warnings:
+- Run all checks - `mise run ci:docs`
+- Fix all errors and warnings
 
-- `mise run ci:docs`
+## Verification
 
-## Visual Verification
+### Visual Verification
 
-Verify the result visually with screenshots of the built site using the Playwright CLI installed in `web`:
+Verify the result visually with screenshots of the built site via the Playwright CLI:
 
 ```bash
+uvx zensical build --clean
 python3 -m http.server 8123 -d site &
 pnpm --dir web exec playwright screenshot --full-page --viewport-size "1280,900" http://127.0.0.1:8123/ /tmp/shot.png
 ```
