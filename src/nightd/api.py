@@ -5,6 +5,6 @@ from nightd.model import HealthResponse
 app = FastAPI(title="nightd")
 
 
-@app.get("/health", response_model=HealthResponse)
+@app.get("/health")
 def health() -> HealthResponse:
     return HealthResponse(status="ok")
