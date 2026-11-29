@@ -1,7 +1,5 @@
 # Guidelines for agents
 
-This is a Rust mono-repo that uses `cargo` as a build tool. Applications live in the `apps` directory of the Cargo workspace.
-
 ## Credentials
 
 CRITICAL: NEVER try to read or write to `.env`. ALWAYS ask the user to modify it.
