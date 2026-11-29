@@ -1,7 +1,7 @@
 import typer
 import uvicorn
 
-app = typer.Typer(help="nightd CLI.")
+app = typer.Typer(help="nightd CLI.", no_args_is_help=True)
 
 
 @app.callback()
