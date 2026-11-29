@@ -1,8 +1,10 @@
-# Build output
-/target/
-
-# Cargo
-**/*.rs.bk
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.db
 
 # Website
 site/

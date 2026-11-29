@@ -1,0 +1,32 @@
+[project]
+name = "nightd"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Cozy Bytes GmbH", email = "jan.ehrhardt@cozybytes.tech" }
+]
+license = "FSL-1.1-ALv2"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.165.0",
+    "pydantic>=2.14.4",
+    "sqlmodel>=0.0.50",
+    "typer>=0.29.3",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+nightd = "nightd.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.16.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.113",
+]

@@ -1,40 +1,37 @@
 # nightd
 
-An agent platform you can customize to your needs.
-
 ### Prerequisites
 
-- [mise](https://mise.jdx.dev/installing-mise.html)
-- [Podman](https://podman.io/docs/installation)
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- [Node.js](https://nodejs.org/) (LTS) and [pnpm](https://pnpm.io/installation)
 
 ### Setup
 
-Install the development tools (Rust, uv and more) with mise:
+Install Python dependencies:
 
 ```bash
-mise trust
-mise install
+uv sync
+```
+
+Install web UI dependencies and Playwright Chromium:
+
+```bash
+pnpm --dir web install
+pnpm --dir web exec playwright install chromium
 ```
 
 ### Development
 
-Run the control plane:
+Run the CLI / API server:
 
 ```bash
-mise run nightd
+uv run nightd serve
 ```
 
-Run the CLI:
+Run the web UI dev server:
 
 ```bash
-mise run nightctl -- run --agent foo "Hello"
-```
-
-### Build the container images
-
-```bash
-podman build --target release-nightd --tag nightd .
-podman build --target release-nightctl --tag nightctl .
+pnpm --dir web run dev
 ```
 
 ### Run the docs
