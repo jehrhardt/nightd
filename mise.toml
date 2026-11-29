@@ -1,4 +1,5 @@
 [tools]
+"github:Fission-AI/OpenSpec" = "latest"
 node = "lts"
 pnpm = "latest"
 uv = "latest"
