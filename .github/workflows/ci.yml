@@ -12,8 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  python:
-    name: Python
+  api:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -31,8 +30,7 @@ jobs:
       - name: Test
         run: uv run pytest
 
-  typescript:
-    name: TypeScript
+  web:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -56,7 +54,6 @@ jobs:
         run: pnpm --dir web run test
 
   docs:
-    name: Docs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
