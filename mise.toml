@@ -1,7 +1,0 @@
-[tools]
-pi = "latest"
-uv = "latest"
-
-[tasks.ci]
-description = "Run CI checks"
-run = ["uvx zensical build --clean"]

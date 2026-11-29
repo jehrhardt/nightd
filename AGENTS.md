@@ -10,7 +10,16 @@ CRITICAL: NEVER try to read or write to `.env`. ALWAYS ask the user to modify it
 
 Before committing changes on code, tests or dependencies do the following tasks:
 
-- Run all checks - `mise run ci`
+- Python checks:
+  - `uv run ruff format --check`
+  - `uv run ty check`
+  - `uv run ruff check`
+  - `uv run pytest`
+- Web UI checks:
+  - `pnpm --dir web run fmt:check`
+  - `pnpm --dir web run typecheck`
+  - `pnpm --dir web run lint`
+  - `pnpm --dir web run test`
 - Fix all errors and warnings
 
 ### Documentation
