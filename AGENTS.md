@@ -10,6 +10,9 @@ CRITICAL: NEVER try to read or write to `.env`. ALWAYS ask the user to modify it
 
 Before committing changes on code, tests or dependencies do the following tasks:
 
+- Format the code:
+  - `uv run ruff format`
+  - `pnpm --dir web run fmt`
 - Run all checks - `mise run ci`
 - Fix all errors and warnings
 
