@@ -16,7 +16,7 @@ function App() {
 
       async function loadHealth() {
         try {
-          const response = await fetch("/health", { signal: controller.signal });
+          const response = await fetch("/api/health", { signal: controller.signal });
           if (!response.ok) {
             throw new Error(`Request failed (${response.status})`);
           }

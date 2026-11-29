@@ -28,7 +28,7 @@ describe("App", () => {
     await expect.element(page.getByRole("heading", { name: "Hello, world!" })).toBeVisible();
     await expect.element(page.getByTestId("health-status")).toHaveTextContent("ok");
     expect(fetchSpy).toHaveBeenCalledWith(
-      "/health",
+      "/api/health",
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
   });
