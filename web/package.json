@@ -9,8 +9,7 @@
     "preview": "vite preview",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "lint": "oxlint --type-aware",
-    "typecheck": "tsc -b",
+    "lint": "oxlint --type-aware --type-check",
     "test": "vitest run"
   },
   "dependencies": {

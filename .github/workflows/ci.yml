@@ -50,8 +50,6 @@ jobs:
         run: pnpm --dir web exec playwright install --with-deps chromium
       - name: Check formatting
         run: pnpm --dir web run fmt:check
-      - name: Type check
-        run: pnpm --dir web run typecheck
       - name: Lint
         run: pnpm --dir web run lint
       - name: Test

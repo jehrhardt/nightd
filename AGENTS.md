@@ -17,7 +17,6 @@ Before committing changes on code, tests or dependencies do the following tasks:
   - `uv run pytest`
 - Web UI checks:
   - `pnpm --dir web run fmt:check`
-  - `pnpm --dir web run typecheck`
   - `pnpm --dir web run lint`
   - `pnpm --dir web run test`
 - Fix all errors and warnings
