@@ -1,0 +1,40 @@
+[tools]
+node = "lts"
+pnpm = "latest"
+uv = "latest"
+
+[tasks.setup]
+description = "Make the repository ready for development"
+run = [
+  "uv sync",
+  "pnpm --dir web install",
+  "pnpm --dir web exec playwright install chromium",
+]
+
+[tasks.ci]
+description = "CI checks"
+depends = ["ci:api", "ci:web", "ci:docs"]
+
+[tasks."ci:api"]
+description = "Run API CI checks"
+run = [
+  "uv run ruff format --check",
+  "uv run ty check",
+  "uv run ruff check",
+  "uv run pytest",
+]
+
+[tasks."ci:web"]
+description = "Run web UI CI checks"
+run = [
+  "pnpm --dir web run fmt:check",
+  "pnpm --dir web run lint",
+  "pnpm --dir web run test",
+]
+
+[tasks."ci:docs"]
+description = "Run documentation CI checks"
+run = "uvx zensical build --clean"
+
+[settings]
+python.uv_venv_auto = "create|source"
