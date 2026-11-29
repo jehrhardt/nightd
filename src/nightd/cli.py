@@ -1,11 +1,30 @@
+from importlib.metadata import version
+from typing import Annotated
+
 import typer
 import uvicorn
 
 app = typer.Typer(help="nightd CLI.", no_args_is_help=True)
 
 
+def _version_callback(value: bool) -> None:
+    if value:
+        typer.echo(f"nightd {version('nightd')}")
+        raise typer.Exit()
+
+
 @app.callback()
-def callback() -> None:
+def callback(
+    show_version: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            callback=_version_callback,
+            is_eager=True,
+            help="Show the nightd version and exit.",
+        ),
+    ] = False,
+) -> None:
     """Manage nightd."""
 
 
@@ -16,9 +35,3 @@ def serve(
 ) -> None:
     """Start the nightd API server."""
     uvicorn.run("nightd.api:app", host=host, port=port)
-
-
-@app.command()
-def version() -> None:
-    """Print the nightd version."""
-    typer.echo("nightd 0.1.0")

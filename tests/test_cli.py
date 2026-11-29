@@ -32,7 +32,7 @@ def test_cli_serve(monkeypatch: MonkeyPatch) -> None:
     assert calls == [("nightd.api:app", "127.0.0.1", 8000)]
 
 
-def test_cli_version() -> None:
-    result = runner.invoke(app, ["version"])
+def test_cli_version_option() -> None:
+    result = runner.invoke(app, ["--version"])
     assert result.exit_code == 0
     assert "nightd 0.1.0" in result.stdout
